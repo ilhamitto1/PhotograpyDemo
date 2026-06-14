@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vintage-green: #8b9e7c;
+  --color-vintage-green-dark: #5c6b52;
+  --color-vintage-green-light: #b4c4a8;
+  --color-cream: #f5f0e6;
+  --color-cream-dark: #e8e2d4;
+  --color-warm-yellow: #d4a853;
+  --color-muted-orange: #c4865a;
+  --color-film-black: #1a1815;
+  --color-film-charcoal: #2a2620;
+
+  --font-sans: "Syne", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-film-black text-cream antialiased;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-warm-yellow/30 text-cream;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .film-gradient {
+    background: linear-gradient(
+      165deg,
+      #6b7f5e 0%,
+      #8b9e7c 25%,
+      #c4b89a 55%,
+      #e8e2d4 80%,
+      #d4c4a8 100%
+    );
+  }
+
+  .film-gradient-dark {
+    background: linear-gradient(
+      180deg,
+      #1a1815 0%,
+      #2a2620 40%,
+      #3d4538 100%
+    );
+  }
+
+  .grain-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
+  .film-frame {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .polaroid {
+    background: #faf8f4;
+    padding: 12px 12px 48px;
+    box-shadow:
+      0 4px 20px rgba(0, 0, 0, 0.35),
+      0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
